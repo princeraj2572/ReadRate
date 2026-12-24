@@ -20,6 +20,7 @@
     <a th:replace="~{:: navlink('/', 'house', 'Home')}"></a>
     <a th:replace="~{:: navlink('/books', 'books', 'Books')}"></a>
     <a th:replace="~{:: navlink('/rankings', 'ranking', 'Rankings')}"></a>
+    <th:block th:if="${me}"><a th:replace="~{:: navlink('/for-you', 'compass', 'For you')}"></a></th:block>
     <th:block th:if="${me}">
       <p>Yours</p>
       <a th:replace="~{:: navlink('/history', 'history', 'Reading history')}"></a>

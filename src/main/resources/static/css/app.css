@@ -309,6 +309,9 @@ summary::-webkit-details-marker { display: none; }
   .ranking .rating .muted { min-width: 0; }
 }
 
+/* Recommendations */
+.reason { margin-top: 6px; color: var(--ink-2); text-wrap: pretty; }
+
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after, ::backdrop { transition-duration: .01ms !important; }
   .toast { animation-timing-function: step-end; }

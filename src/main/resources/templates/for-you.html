@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('For you', ~{:: main})}">
+<main id="main">
+  <header class="heading">
+    <div>
+      <h1>For you</h1>
+      <p class="muted" th:text="${personal ? 'Books you haven’t read, chosen from your ratings. Every new rating changes them.' : 'Rate a few books you’ve read and these picks will follow your taste. Until then, here are the best rated ones.'}"></p>
+    </div>
+    <a class="button primary" th:unless="${personal}" th:href="@{/books}">Rate books you've read</a>
+  </header>
+  <ul class="grid" th:unless="${picks.isEmpty()}">
+    <li th:each="pick : ${picks}">
+      <a th:replace="~{fragments :: card(${pick.book})}"></a>
+      <p class="reason small" th:text="${pick.reason}"></p>
+    </li>
+  </ul>
+  <div class="empty" th:if="${picks.isEmpty()}">
+    <h2>You know every book here</h2>
+    <p class="muted">Add one that's missing and it can be recommended to others.</p>
+    <a class="button primary" th:href="@{/books/new}">Add a book</a>
+  </div>
+</main>
+</html>
