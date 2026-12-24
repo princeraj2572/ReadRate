@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Books', ~{:: main})}">
+<main id="main">
+  <header class="heading">
+    <div>
+      <h1>Books</h1>
+      <p class="muted" th:text="${(results.total == 1 ? '1 book' : results.total + ' books') + (#strings.isEmpty(q) ? '' : ' matching “' + q + '”')}"></p>
+    </div>
+    <a class="button" th:href="@{/books/new}"><svg class="icon"><use href="/icons.svg#plus"/></svg>Add a book</a>
+  </header>
+
+  <div class="toolbar">
+    <nav class="chips" aria-label="Genres">
+      <a th:href="@{/books(q=${q}, sort=${sort})}" th:attr="aria-current=${#strings.isEmpty(genre) ? 'true' : null}">All</a>
+      <a th:each="g : ${genres}" th:href="@{/books(q=${q}, genre=${g.slug}, sort=${sort})}" th:classappend="${'cloth-' + g.slug}"
+         th:attr="aria-current=${g.slug == genre ? 'true' : null}"><i class="swatch"></i><span th:text="${g.name}"></span></a>
+    </nav>
+    <form class="row" th:action="@{/books}" method="get">
+      <input type="hidden" name="q" th:value="${q}" th:unless="${#strings.isEmpty(q)}">
+      <input type="hidden" name="genre" th:value="${genre}" th:unless="${#strings.isEmpty(genre)}">
+      <label class="sr-only" for="sort">Sort by</label>
+      <select id="sort" name="sort" data-autosubmit>
+        <option th:each="s : ${sorts}" th:value="${s.name()}" th:text="${s.label}" th:selected="${s == sort}"></option>
+      </select>
+      <noscript><button class="button">Apply</button></noscript>
+    </form>
+  </div>
+
+  <ul class="grid" th:unless="${results.books.isEmpty()}">
+    <li th:each="book : ${results.books}"><a th:replace="~{fragments :: card(${book})}"></a></li>
+  </ul>
+  <div class="empty" th:if="${results.books.isEmpty()}">
+    <h2>No books match</h2>
+    <p class="muted">Try a shorter title or the author's surname, or add the book yourself.</p>
+    <a class="button primary" th:href="@{/books/new}">Add a book</a>
+  </div>
+
+  <nav class="pager" aria-label="Pages" th:if="${results.pages() > 1}">
+    <a class="button" th:if="${page > 1}" th:href="@{/books(q=${q}, genre=${genre}, sort=${sort}, page=${page - 1})}">Previous</a>
+    <span class="muted" th:text="${'Page ' + page + ' of ' + results.pages()}"></span>
+    <a class="button" th:if="${page < results.pages()}" th:href="@{/books(q=${q}, genre=${genre}, sort=${sort}, page=${page + 1})}">Next</a>
+  </nav>
+</main>
+</html>

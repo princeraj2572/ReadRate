@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<!--/* Always next to the title in text, so screen readers can skip it. The image covers the cloth once it loads. */-->
+<span th:fragment="cover(book, size)" class="cover" th:classappend="${'cloth-' + book.genre + (size == 'L' ? ' large' : '')}" aria-hidden="true">
+  <b th:text="${book.title}"></b><i th:text="${book.author}"></i>
+  <img th:if="${book.coverId}" th:src="${'https://covers.openlibrary.org/b/id/' + book.coverId + '-' + size + '.jpg?default=false'}" alt="" loading="lazy">
+</span>
+
+<span th:fragment="rating(book)" class="rating">
+  <th:block th:if="${book.ratingCount > 0}"><b class="mark"><svg class="icon" aria-hidden="true"><use href="/icons.svg#star"/></svg><span class="sr-only">Rated </span><span th:text="${#numbers.formatDecimal(book.average(), 1, 1)}"></span></b>
+    <span class="muted small" th:text="${book.ratingCount == 1 ? '1 rating' : book.ratingCount + ' ratings'}"></span></th:block>
+  <span class="muted small" th:unless="${book.ratingCount > 0}">No ratings yet</span>
+</span>
+
+<a th:fragment="card(book)" class="book" th:href="@{/books/{id}(id=${book.id})}">
+  <span th:replace="~{:: cover(${book}, 'M')}"></span>
+  <span class="book-title" th:text="${book.title}"></span>
+  <span class="muted small" th:text="${book.author}"></span>
+  <span th:replace="~{:: rating(${book})}"></span>
+</a>
+</html>

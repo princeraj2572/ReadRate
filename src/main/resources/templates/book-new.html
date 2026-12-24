@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Add a book', ~{:: main})}">
+<main id="main" class="narrow">
+  <h1>Add a book</h1>
+  <p class="muted">Every reader will be able to find, rate and review it.</p>
+  <form class="panel form" method="post" th:action="@{/books}" th:object="${form}">
+    <label>Title
+      <input name="title" th:value="*{title}" maxlength="200" required autofocus>
+      <span class="error" th:each="e : ${#fields.errors('title')}" th:text="${e}"></span>
+    </label>
+    <label>Author
+      <input name="author" th:value="*{author}" maxlength="120" required>
+      <span class="error" th:each="e : ${#fields.errors('author')}" th:text="${e}"></span>
+    </label>
+    <label>Genre
+      <select name="genre" required>
+        <option value="">Choose one</option>
+        <option th:each="g : ${genres}" th:value="${g.slug}" th:text="${g.name}" th:selected="${g.slug == form.genre}"></option>
+      </select>
+      <span class="error" th:each="e : ${#fields.errors('genre')}" th:text="${e}"></span>
+    </label>
+    <div class="pair">
+      <label>Year published <span class="optional">optional</span>
+        <input name="publishedYear" th:value="*{publishedYear}" inputmode="numeric">
+        <span class="error" th:each="e : ${#fields.errors('publishedYear')}" th:text="${e}"></span>
+      </label>
+      <label>Pages <span class="optional">optional</span>
+        <input name="pages" th:value="*{pages}" inputmode="numeric">
+        <span class="error" th:each="e : ${#fields.errors('pages')}" th:text="${e}"></span>
+      </label>
+    </div>
+    <label>What is it about? <span class="optional">optional</span>
+      <textarea name="description" rows="4" maxlength="1000" th:text="*{description}"></textarea>
+      <span class="error" th:each="e : ${#fields.errors('description')}" th:text="${e}"></span>
+    </label>
+    <button class="button primary">Add book</button>
+  </form>
+</main>
+</html>

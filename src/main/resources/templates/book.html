@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page(${book.title}, ~{:: main})}">
+<main id="main">
+  <article class="book-page">
+    <div class="book-side">
+      <span th:replace="~{fragments :: cover(${book}, 'L')}"></span>
+    </div>
+    <div class="book-main">
+      <h1 class="book-heading" th:text="${book.title}"></h1>
+      <p class="byline"><a th:href="@{/books(q=${book.author})}" th:text="${book.author}"></a></p>
+      <p><span th:replace="~{fragments :: rating(${book})}"></span></p>
+      <p class="blurb" th:if="${book.description}" th:text="${book.description}"></p>
+      <ul class="facts">
+        <li th:if="${book.publishedYear}">First published in <b th:text="${book.publishedYear}"></b></li>
+        <li th:if="${book.pages}"><b th:text="${#numbers.formatInteger(book.pages, 1, 'COMMA')}"></b> pages</li>
+      </ul>
+      <ul class="chips">
+        <li th:each="g : ${bookGenres}"><a th:href="@{/books(genre=${g.slug})}" th:classappend="${'cloth-' + g.slug}"><i class="swatch"></i><span th:text="${g.name}"></span></a></li>
+      </ul>
+    </div>
+  </article>
+</main>
+</html>

@@ -18,6 +18,7 @@
   <nav aria-label="Main">
     <p>Discover</p>
     <a th:replace="~{:: navlink('/', 'house', 'Home')}"></a>
+    <a th:replace="~{:: navlink('/books', 'books', 'Books')}"></a>
   </nav>
   <div class="me" th:if="${me}">
     <span class="initial" aria-hidden="true" th:text="${#strings.substring(me.username, 0, 1)}"></span>
@@ -29,6 +30,11 @@
 <div class="frame">
   <header class="topbar">
     <button class="icon-button menu-button" type="button" popovertarget="menu" aria-label="Open menu"><svg class="icon"><use href="/icons.svg#menu"/></svg></button>
+    <form class="search" role="search" th:action="@{/books}" method="get">
+      <svg class="icon" aria-hidden="true"><use href="/icons.svg#search"/></svg>
+      <input id="search" name="q" type="search" th:value="${q}" placeholder="Search titles and authors" aria-label="Search titles and authors">
+      <kbd aria-hidden="true">Ctrl K</kbd>
+    </form>
     <span class="grow"></span>
     <button class="icon-button" type="button" data-theme-toggle aria-label="Switch between light and dark">
       <svg class="icon only-light"><use href="/icons.svg#moon"/></svg><svg class="icon only-dark"><use href="/icons.svg#sun"/></svg>
