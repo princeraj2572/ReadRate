@@ -44,8 +44,8 @@ class DemoDataTest extends IntegrationTest {
 	@Test
 	void theDemoFillsEveryPageOnce() {
 		var demo = new DemoData(db, readers, reviews, readings, lists);
-		demo.run(null);
-		demo.run(null);
+		demo.afterSingletonsInstantiated();
+		demo.afterSingletonsInstantiated();
 
 		var me = readers.loadUserByUsername(DemoData.USERNAME).id();
 		assertThat(readings.open(me)).hasSize(2);

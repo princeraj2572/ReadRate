@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.UUID;
 
 import com.readrate.account.ReaderService;
 import com.readrate.list.ListService;
@@ -13,8 +14,7 @@ import com.readrate.reading.ReadingService;
 import com.readrate.review.ReviewService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.boot.ApplicationArguments;
-import org.springframework.boot.ApplicationRunner;
+import org.springframework.beans.factory.SmartInitializingSingleton;
 import org.springframework.context.annotation.Profile;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Component;
@@ -22,11 +22,11 @@ import org.springframework.transaction.annotation.Transactional;
 
 /**
  * Sample readers, ratings and reviews, to show what the site looks like in use. They are made up, so this runs only with the "demo"
- * profile and only on an empty database. Never use the profile on a real site: the password of these accounts is public.
+ * profile and only on an empty database. Never use the profile on a real site: the password of the demo account is public.
  */
 @Component
 @Profile("demo")
-class DemoData implements ApplicationRunner {
+class DemoData implements SmartInitializingSingleton {
 
 	static final String USERNAME = "demo";
 	static final String PASSWORD = "demo-reader";
@@ -71,9 +71,10 @@ class DemoData implements ApplicationRunner {
 		this.lists = lists;
 	}
 
+	/** Runs before the site opens, so nobody sees it half filled. */
 	@Override
 	@Transactional
-	public void run(ApplicationArguments args) {
+	public void afterSingletonsInstantiated() {
 		if (db.sql("SELECT EXISTS (SELECT 1 FROM readers)").query(Boolean.class).single()) {
 			return;
 		}
@@ -91,13 +92,21 @@ class DemoData implements ApplicationRunner {
 		var quality = new HashMap<Long, Double>();
 		genresOf.keySet().forEach(book -> quality.put(book, 3.4 + random.nextGaussian() * 0.45));
 
-		var ids = new ArrayList<Long>();
 		for (int i = 1; i <= READERS; i++) {
-			ids.add(readers.create("sample_reader_" + i, PASSWORD));
+			// Nobody signs in as these readers, so they get a random password that is never shown.
+			db.sql("INSERT INTO readers (username, password_hash) VALUES (?, ?)").params("sample_reader_" + i, "{noop}" + UUID.randomUUID()).update();
 		}
+		var ids = db.sql("SELECT id FROM readers ORDER BY id").query(Long.class).list();
+		var ratings = new ArrayList<String>();
 		for (int i = 0; i < ids.size(); i++) {
-			rateLikeAPerson(ids.get(i), GENRES.get(i % GENRES.size()), GENRES.get(random.nextInt(GENRES.size())), genresOf, quality, random);
+			rateLikeAPerson(ids.get(i), GENRES.get(i % GENRES.size()), GENRES.get(random.nextInt(GENRES.size())), genresOf, quality, random, ratings);
 		}
+		// One statement for all of them: through ReviewService this takes many seconds.
+		db.sql("INSERT INTO reviews (reader_id, book_id, rating) VALUES " + String.join(", ", ratings)).update();
+		db.sql("""
+				UPDATE books b JOIN (SELECT book_id, COUNT(*) AS n, SUM(rating) AS total FROM reviews GROUP BY book_id) r ON r.book_id = b.id
+				SET b.rating_count = r.n, b.rating_sum = r.total
+				""").update();
 		for (int i = 0; i < REVIEWS.size(); i++) {
 			var sample = REVIEWS.get(i);
 			reviews.save(ids.get(i * 4), idOf.get(sample.title()), sample.rating(), sample.body());
@@ -111,12 +120,12 @@ class DemoData implements ApplicationRunner {
 
 	/** Everyone has two favourite genres, reads mostly those, and rates them higher. */
 	private void rateLikeAPerson(long reader, String favourite, String second, Map<Long, List<String>> genresOf, Map<Long, Double> quality,
-			Random random) {
+			Random random, List<String> ratings) {
 		genresOf.forEach((book, genres) -> {
 			double liking = genres.contains(favourite) ? 0.9 : genres.contains(second) ? 0.5 : -0.3;
 			if (random.nextDouble() < 0.28 + liking * 0.4) {
 				var rating = Math.round(quality.get(book) + liking + random.nextGaussian() * 0.7);
-				reviews.save(reader, book, (int) Math.max(1, Math.min(5, rating)), null);
+				ratings.add("(%d, %d, %d)".formatted(reader, book, Math.max(1, Math.min(5, rating))));
 			}
 		});
 	}
@@ -138,6 +147,10 @@ class DemoData implements ApplicationRunner {
 		}
 		readings.start(me, idOf.get("Piranesi"));
 		readings.start(me, idOf.get("The Silk Roads"));
+		var open = readings.open(me);
+		for (int i = 0; i < open.size(); i++) {
+			readings.changeDates(me, open.get(i).id(), today.minusDays(5 + i * 16L), null);
+		}
 
 		var wantToRead = lists.of(me).get(0).id();
 		for (var title : List.of("Wolf Hall", "Foundation", "Rebecca", "Cosmos", "The Name of the Rose")) {

@@ -12,6 +12,6 @@ public final class Spine {
 
 	/** Books without a rating are the shortest. */
 	public static int height(Number rating) {
-		return rating == null ? 128 : (int) Math.round(128 + rating.doubleValue() * 19);
+		return rating == null ? 140 : (int) Math.round(140 + rating.doubleValue() * 18);
 	}
 }

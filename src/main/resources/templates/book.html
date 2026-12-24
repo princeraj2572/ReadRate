@@ -49,37 +49,37 @@
       <ul class="chips">
         <li th:each="g : ${bookGenres}"><a th:href="@{/books(genre=${g.slug})}" th:classappend="${'cloth-' + g.slug}"><i class="swatch"></i><span th:text="${g.name}"></span></a></li>
       </ul>
+
+      <section class="reviews">
+        <div>
+          <form id="rate" class="panel form" method="post" th:if="${me}" th:action="@{/books/{id}/review(id=${book.id})}">
+            <fieldset class="stars">
+              <legend th:text="${mine == null ? 'Rate this book' : 'Your rating'}"></legend>
+              <label th:each="n : ${#numbers.sequence(1, 5)}"><input type="radio" name="rating" th:value="${n}" th:checked="${mine != null and mine.rating == n}" required
+                th:attr="aria-label=${n == 1 ? '1 star' : n + ' stars'}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#star"/></svg></label>
+            </fieldset>
+            <label>Your review <span class="optional">optional, everyone can read it</span>
+              <textarea name="body" rows="3" maxlength="5000" th:text="${mine?.body}"></textarea>
+            </label>
+            <div class="row">
+              <button class="button primary" th:text="${mine == null ? 'Save rating' : 'Save changes'}"></button>
+              <button class="button quiet" th:if="${mine}" formnovalidate th:formaction="@{/books/{id}/review/delete(id=${book.id})}">Remove my rating</button>
+            </div>
+          </form>
+          <p class="panel" th:unless="${me}"><a th:href="@{/login}">Sign in</a> to rate or review this book.</p>
+          <h2 th:text="${reviews.isEmpty() ? 'No written reviews yet' : 'Reviews'}"></h2>
+          <ul class="review-list" th:unless="${reviews.isEmpty()}">
+            <li th:each="r : ${reviews}"><div th:replace="~{fragments :: quote(${r}, false)}"></div></li>
+          </ul>
+        </div>
+        <aside class="panel" th:if="${book.ratingCount > 0}">
+          <h2>How readers rated it</h2>
+          <ul class="spread small" style="margin-top: 14px">
+            <li th:each="n : ${#numbers.sequence(5, 1, -1)}" th:with="count=${spread[n - 1]}"><b th:text="${n}"></b><i th:style="${'--share:' + count * 100 / book.ratingCount + '%'}"></i><span class="muted" th:text="${count}"></span></li>
+          </ul>
+        </aside>
+      </section>
     </div>
   </article>
-
-  <section class="reviews">
-    <div>
-      <form id="rate" class="panel form" method="post" th:if="${me}" th:action="@{/books/{id}/review(id=${book.id})}">
-        <fieldset class="stars">
-          <legend th:text="${mine == null ? 'Rate this book' : 'Your rating'}"></legend>
-          <label th:each="n : ${#numbers.sequence(1, 5)}"><input type="radio" name="rating" th:value="${n}" th:checked="${mine != null and mine.rating == n}" required
-            th:attr="aria-label=${n == 1 ? '1 star' : n + ' stars'}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#star"/></svg></label>
-        </fieldset>
-        <label>Your review <span class="optional">optional, everyone can read it</span>
-          <textarea name="body" rows="3" maxlength="5000" th:text="${mine?.body}"></textarea>
-        </label>
-        <div class="row">
-          <button class="button primary" th:text="${mine == null ? 'Save rating' : 'Save changes'}"></button>
-          <button class="button quiet" th:if="${mine}" formnovalidate th:formaction="@{/books/{id}/review/delete(id=${book.id})}">Remove my rating</button>
-        </div>
-      </form>
-      <p class="panel" th:unless="${me}"><a th:href="@{/login}">Sign in</a> to rate or review this book.</p>
-      <h2 th:text="${reviews.isEmpty() ? 'No written reviews yet' : 'Reviews'}"></h2>
-      <ul class="review-list" th:unless="${reviews.isEmpty()}">
-        <li th:each="r : ${reviews}"><div th:replace="~{fragments :: quote(${r})}"></div></li>
-      </ul>
-    </div>
-    <aside class="panel" th:if="${book.ratingCount > 0}">
-      <h2>How readers rated it</h2>
-      <ul class="spread small" style="margin-top: 14px">
-        <li th:each="n : ${#numbers.sequence(5, 1, -1)}" th:with="count=${spread[n - 1]}"><b th:text="${n}"></b><i th:style="${'--share:' + count * 100 / book.ratingCount + '%'}"></i><span class="muted" th:text="${count}"></span></li>
-      </ul>
-    </aside>
-  </section>
 </main>
 </html>

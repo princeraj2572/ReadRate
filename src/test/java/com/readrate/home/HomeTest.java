@@ -50,6 +50,7 @@ class HomeTest extends IntegrationTest {
 				.andExpect(content().string(containsString("1 book finished, 310 pages")))
 				.andExpect(content().string(containsString("finished it")))
 				.andExpect(content().string(containsString("Second breakfast")))
+				.andExpect(content().string(containsString("<a class=\"book-title\" href=\"/books/36\">The Hobbit</a>")))
 				.andExpect(content().string(containsString("Picked for you")));
 	}
 }

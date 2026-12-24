@@ -48,7 +48,7 @@
     <span class="muted small" th:text="${r.author}"></span>
   </div>
   <span class="when muted small" th:with="start=${r.startedOn == null ? null : #temporals.format(r.startedOn, 'd MMM yyyy')}, end=${r.finishedOn == null ? null : #temporals.format(r.finishedOn, 'd MMM yyyy')}"
-        th:text="${end == null ? 'Since ' + start : start == null ? end : start + ' to ' + end}"></span>
+        th:text="${end == null ? 'Since ' + start : start == null or start == end ? end : start + ' to ' + end}"></span>
   <b class="mark" th:if="${r.rating != null}"><svg class="icon" aria-hidden="true"><use href="/icons.svg#star"/></svg><span class="sr-only">You rated it </span><span th:text="${r.rating}"></span></b>
   <a class="small" th:if="${r.rating == null and r.finishedOn != null}" th:href="@{/books/{id}(id=${r.bookId})}">Rate it</a>
   <details class="edit">

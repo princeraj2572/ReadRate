@@ -2,7 +2,7 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('ReadRate', ~{:: main})}">
 <main id="main">
   <section class="hero">
-    <h1>Rate what you read. Find what to read next.</h1>
+    <h1>Rate what you read.<br>Find what to read next.</h1>
     <p class="muted">Keep a shelf of every book you finish. ReadRate learns your taste from your ratings and shows you where to go from there.</p>
     <div class="row">
       <a class="button primary" th:href="@{/signup}">Create an account</a>
@@ -24,7 +24,7 @@
   </section>
   <section class="block" th:unless="${latest.isEmpty()}">
     <h2>Latest reviews</h2>
-    <ul class="quotes"><li th:each="r : ${latest}"><div th:replace="~{fragments :: quote(${r})}"></div></li></ul>
+    <ul class="quotes"><li th:each="r : ${latest}"><div th:replace="~{fragments :: quote(${r}, true)}"></div></li></ul>
   </section>
 </main>
 </html>

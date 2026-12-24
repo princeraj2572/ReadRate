@@ -20,8 +20,9 @@
   <span th:replace="~{:: rating(${book})}"></span>
 </a>
 
-<!--/* r is a Review */-->
-<figure th:fragment="quote(r)" class="quote">
+<!--/* r is a Review. Name the book where reviews of different books are mixed. */-->
+<figure th:fragment="quote(r, named)" class="quote">
+  <a class="book-title" th:if="${named}" th:href="@{/books/{id}(id=${r.bookId})}" th:text="${r.bookTitle}"></a>
   <blockquote class="quote-text" th:text="${r.body}"></blockquote>
   <figcaption class="quote-by small">
     <b class="mark"><svg class="icon" aria-hidden="true"><use href="/icons.svg#star"/></svg><span class="sr-only">Rated </span><span th:text="${r.rating}"></span></b>

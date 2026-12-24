@@ -13,8 +13,8 @@ import org.springframework.transaction.annotation.Transactional;
 public class ReviewService {
 
 	private static final String SELECT = """
-			SELECT r.book_id, u.username, r.rating, r.body, r.updated_at
-			FROM reviews r JOIN readers u ON u.id = r.reader_id
+			SELECT r.book_id, b.title AS book_title, u.username, r.rating, r.body, r.updated_at
+			FROM reviews r JOIN readers u ON u.id = r.reader_id JOIN books b ON b.id = r.book_id
 			""";
 
 	private final JdbcClient db;

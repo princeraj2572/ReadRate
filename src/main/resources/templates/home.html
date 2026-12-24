@@ -40,7 +40,7 @@
 
   <section class="block" th:unless="${latest.isEmpty()}">
     <h2>Latest reviews</h2>
-    <ul class="quotes"><li th:each="r : ${latest}"><div th:replace="~{fragments :: quote(${r})}"></div></li></ul>
+    <ul class="quotes"><li th:each="r : ${latest}"><div th:replace="~{fragments :: quote(${r}, true)}"></div></li></ul>
   </section>
 </main>
 </html>
