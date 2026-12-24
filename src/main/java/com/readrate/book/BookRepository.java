@@ -50,6 +50,15 @@ public class BookRepository {
 		return db.sql(Book.SELECT + "WHERE b.id = ?").param(id).query(Book.class).optional().orElseThrow(NotFoundException::new);
 	}
 
+	/** The best rated books, in one genre or (with null) in all of them. Books without a rating are left out. */
+	public List<Book> ranked(String genre, int size) {
+		return db.sql(Book.SELECT + """
+				WHERE b.rating_count > 0 AND (:genre IS NULL OR EXISTS (
+				      SELECT 1 FROM book_genres x JOIN genres xg ON xg.id = x.genre_id WHERE x.book_id = b.id AND xg.slug = :genre))
+				ORDER BY b.score DESC, b.rating_count DESC, b.id LIMIT :size
+				""").param("genre", genre).param("size", size).query(Book.class).list();
+	}
+
 	public List<Genre> genres() {
 		return db.sql("SELECT slug, name FROM genres ORDER BY id").query(Genre.class).list();
 	}

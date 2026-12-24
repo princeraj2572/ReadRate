@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Rankings', ~{:: main})}">
+<main id="main">
+  <header class="heading">
+    <div>
+      <h1>Rankings</h1>
+      <p class="muted">Every book starts with ten votes of 3.5, so a few perfect ratings can't beat hundreds of good ones.</p>
+    </div>
+  </header>
+  <nav class="chips" aria-label="Genres">
+    <a th:href="@{/rankings}" th:attr="aria-current=${genre == '' ? 'true' : null}">All genres</a>
+    <a th:each="g : ${genres}" th:href="@{/rankings(genre=${g.slug})}" th:classappend="${'cloth-' + g.slug}"
+       th:attr="aria-current=${g.slug == genre ? 'true' : null}"><i class="swatch"></i><span th:text="${g.name}"></span></a>
+  </nav>
+  <ol class="ranking" th:unless="${ranked.isEmpty()}" th:attr="aria-label=${'The best rated books in ' + genreName}">
+    <li th:each="book, i : ${ranked}">
+      <a th:href="@{/books/{id}(id=${book.id})}">
+        <span class="place" th:text="${i.count}"></span>
+        <span class="thumb"><span th:replace="~{fragments :: cover(${book}, 'M')}"></span></span>
+        <span class="entry-text"><span class="book-title" th:text="${book.title}"></span><span class="muted small" th:text="${book.author}"></span></span>
+        <span th:replace="~{fragments :: rating(${book})}"></span>
+      </a>
+    </li>
+  </ol>
+  <div class="empty" th:if="${ranked.isEmpty()}">
+    <h2>Nothing is ranked here yet</h2>
+    <p class="muted">A book appears as soon as one reader has rated it.</p>
+    <a class="button primary" th:href="@{/books(genre=${genre})}">Rate a book</a>
+  </div>
+</main>
+</html>
