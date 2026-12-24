@@ -2,6 +2,8 @@
 
 A site for rating and reviewing books, with reading history, reading lists, personal recommendations and genre rankings. Java, Spring Boot and MySQL.
 
+![The home page: a year of reading drawn as a shelf of book spines](screenshots/home.jpg)
+
 ## Features
 
 - **Catalogue**: 91 books to start with, search by title or author, ten genres, and a form to add what's missing
@@ -10,7 +12,22 @@ A site for rating and reviewing books, with reading history, reading lists, pers
 - **Reading lists**: everyone has "Want to read"; make as many others as you like, private or shared by link
 - **Recommendations that explain themselves**: "Readers who liked Dune liked this too"
 - **Genre rankings** that a single 5-star rating can't win
+- **Motion with a purpose**: books land on your shelf, and a cover flies from the list to its page. Short fades instead for people who ask their system for less motion
 - Light and dark theme, works on phones and with a keyboard
+
+## Screenshots
+
+Taken with the `demo` profile, so the readers and reviews are made up.
+
+| | |
+|---|---|
+| **Welcome**<br>![Welcome](screenshots/welcome.jpg) | **Books**<br>![Books](screenshots/books.jpg) |
+| **A book**<br>![A book](screenshots/book.jpg) | **For you**<br>![For you](screenshots/for-you.jpg) |
+| **Reading history**<br>![Reading history](screenshots/reading-history.jpg) | **Reading lists**<br>![Reading lists](screenshots/reading-lists.jpg) |
+| **A reading list**<br>![A reading list](screenshots/reading-list.jpg) | **Rankings**<br>![Rankings](screenshots/rankings.jpg) |
+| **Genre ranking**<br>![Genre ranking](screenshots/genre-ranking.jpg) | **Add a book**<br>![Add a book](screenshots/add-a-book.jpg) |
+| **Create an account**<br>![Create an account](screenshots/create-an-account.jpg) | **Sign in**<br>![Sign in](screenshots/sign-in.jpg) |
+| **Page not found**<br>![Page not found](screenshots/page-not-found.jpg) |  |
 
 ## Getting started
 
