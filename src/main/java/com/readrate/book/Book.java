@@ -16,4 +16,12 @@ public record Book(long id, String title, String author, Integer publishedYear, 
 	public double average() {
 		return ratingCount == 0 ? 0 : (double) ratingSum / ratingCount;
 	}
+
+	public int spineWidth() {
+		return Spine.width(pages);
+	}
+
+	public int spineHeight() {
+		return Spine.height(ratingCount == 0 ? null : average());
+	}
 }

@@ -29,4 +29,16 @@
     <span class="muted" th:text="${#temporals.format(r.updatedAt, 'd MMM yyyy')}"></span>
   </figcaption>
 </figure>
+
+<!--/* shelf is a ReadingYear */-->
+<ol th:fragment="shelf(shelf)" class="shelf">
+  <li th:each="m : ${shelf.months()}">
+    <div class="spines">
+      <a th:each="r : ${m.value}" class="spine" th:classappend="${'cloth-' + r.genre}" th:href="@{/books/{id}(id=${r.bookId})}"
+         th:style="${'--w:' + r.spineWidth() + 'px;--h:' + r.spineHeight() + 'px'}"
+         th:title="${r.title + ' by ' + r.author + (r.rating == null ? '' : ', ' + r.rating + (r.rating == 1 ? ' star' : ' stars'))}"><span th:text="${r.title}"></span></a>
+    </div>
+    <span class="shelf-label" th:text="${#strings.capitalize(#strings.toLowerCase(#strings.substring(m.key.name(), 0, 3)))}"></span>
+  </li>
+</ol>
 </html>

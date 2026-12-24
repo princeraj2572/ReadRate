@@ -19,7 +19,15 @@
     <p>Discover</p>
     <a th:replace="~{:: navlink('/', 'house', 'Home')}"></a>
     <a th:replace="~{:: navlink('/books', 'books', 'Books')}"></a>
+    <th:block th:if="${me}">
+      <p>Yours</p>
+      <a th:replace="~{:: navlink('/history', 'history', 'Reading history')}"></a>
+    </th:block>
   </nav>
+  <section class="now" th:if="${me != null and !nowReading.isEmpty()}" aria-labelledby="now">
+    <h2 id="now" class="muted small">Reading now</h2>
+    <a th:each="r, i : ${nowReading}" th:if="${i.index < 3}" th:href="@{/books/{id}(id=${r.bookId})}" th:classappend="${'cloth-' + r.genre}"><i class="swatch"></i><span th:text="${r.title}"></span></a>
+  </section>
   <div class="me" th:if="${me}">
     <span class="initial" aria-hidden="true" th:text="${#strings.substring(me.username, 0, 1)}"></span>
     <b th:text="${me.username}"></b>

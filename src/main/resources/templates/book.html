@@ -4,6 +4,20 @@
   <article class="book-page">
     <div class="book-side">
       <span th:replace="~{fragments :: cover(${book}, 'L')}"></span>
+      <div class="actions" th:if="${me}" th:with="last=${readings.isEmpty() ? null : readings[0]}, open=${!readings.isEmpty() and readings[0].finishedOn == null}">
+        <p class="small muted" th:if="${open and last.startedOn != null}" th:text="${'You started this on ' + #temporals.format(last.startedOn, 'd MMM yyyy')}"></p>
+        <p class="small muted" th:if="${last != null and !open}"><span th:text="${'You finished this on ' + #temporals.format(last.finishedOn, 'd MMM yyyy')}"></span></p>
+        <form method="post" th:if="${open}" th:action="@{/books/{id}/finish(id=${book.id})}">
+          <label class="small">Finished on <input type="date" name="finishedOn" th:value="${#temporals.format(#temporals.createToday(), 'yyyy-MM-dd')}"></label>
+          <button class="button primary"><svg class="icon"><use href="/icons.svg#check"/></svg>I've finished it</button>
+        </form>
+        <form method="post" th:unless="${open}" th:action="@{/books/{id}/start(id=${book.id})}">
+          <button class="button" th:classappend="${last == null ? 'primary' : ''}"><svg class="icon"><use href="/icons.svg#open"/></svg><span th:text="${last == null ? 'Start reading' : 'Read it again'}"></span></button>
+        </form>
+        <form method="post" th:if="${last == null}" th:action="@{/books/{id}/finish(id=${book.id})}">
+          <button class="button"><svg class="icon"><use href="/icons.svg#check"/></svg>I've finished it</button>
+        </form>
+      </div>
     </div>
     <div class="book-main">
       <h1 class="book-heading" th:text="${book.title}"></h1>

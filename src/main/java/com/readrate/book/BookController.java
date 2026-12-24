@@ -3,6 +3,7 @@ package com.readrate.book;
 import java.util.List;
 
 import com.readrate.account.Reader;
+import com.readrate.reading.ReadingService;
 import com.readrate.review.ReviewService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
@@ -38,10 +39,12 @@ class BookController {
 
 	private final BookRepository books;
 	private final ReviewService reviews;
+	private final ReadingService readings;
 
-	BookController(BookRepository books, ReviewService reviews) {
+	BookController(BookRepository books, ReviewService reviews, ReadingService readings) {
 		this.books = books;
 		this.reviews = reviews;
+		this.readings = readings;
 	}
 
 	@InitBinder("form")
@@ -75,6 +78,7 @@ class BookController {
 		model.addAttribute("spread", reviews.spread(id));
 		if (me != null) {
 			model.addAttribute("mine", reviews.find(me.id(), id).orElse(null));
+			model.addAttribute("readings", readings.ofBook(me.id(), id));
 		}
 		return "book";
 	}
