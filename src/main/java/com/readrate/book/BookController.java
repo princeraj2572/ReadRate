@@ -2,13 +2,15 @@ package com.readrate.book;
 
 import java.util.List;
 
+import com.readrate.account.Reader;
+import com.readrate.review.ReviewService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import org.springframework.beans.propertyeditors.StringTrimmerEditor;
 import org.springframework.dao.DuplicateKeyException;
-import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -19,7 +21,6 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
@@ -36,9 +37,11 @@ class BookController {
 	}
 
 	private final BookRepository books;
+	private final ReviewService reviews;
 
-	BookController(BookRepository books) {
+	BookController(BookRepository books, ReviewService reviews) {
 		this.books = books;
+		this.reviews = reviews;
 	}
 
 	@InitBinder("form")
@@ -65,9 +68,14 @@ class BookController {
 	}
 
 	@GetMapping("/books/{id:\\d+}")
-	String show(@PathVariable long id, Model model) {
-		model.addAttribute("book", books.find(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND)));
+	String show(@AuthenticationPrincipal Reader me, @PathVariable long id, Model model) {
+		model.addAttribute("book", books.get(id));
 		model.addAttribute("bookGenres", books.genresOf(id));
+		model.addAttribute("reviews", reviews.ofBook(id));
+		model.addAttribute("spread", reviews.spread(id));
+		if (me != null) {
+			model.addAttribute("mine", reviews.find(me.id(), id).orElse(null));
+		}
 		return "book";
 	}
 

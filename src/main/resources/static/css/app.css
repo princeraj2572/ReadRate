@@ -18,6 +18,7 @@
   /* Highlighter yellow is only ever a background, and always carries dark text. */
   --mark: #ffd93b;
   --on-mark: #171a2c;
+  --star: #c98a00;
   --book: Literata, Georgia, serif;
   --ui: Atkinson, system-ui, sans-serif;
   --ease: cubic-bezier(.22, 1, .36, 1);
@@ -35,6 +36,7 @@
   --ink-3: #989fb6;
   --pen: #a9b6ff;
   --red: #ff9d94;
+  --star: var(--mark);
 }
 
 * { box-sizing: border-box; margin: 0; }
@@ -191,6 +193,30 @@ textarea { resize: vertical; line-height: 1.5; }
   .book-page { grid-template-columns: 1fr; }
   .book-side > .cover { width: 168px; }
 }
+
+/* Ratings and reviews */
+.reviews { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 36px 48px; align-items: start; margin-top: 52px; }
+.reviews > div { display: grid; gap: 18px; }
+.stars { display: inline-flex; border: 0; padding: 0; }
+.stars legend { padding: 0; margin-bottom: 4px; font-weight: 600; }
+.stars label { position: relative; display: block; padding: 4px 3px; color: var(--line-strong); cursor: pointer; }
+.stars label .icon { width: 28px; height: 28px; transition: scale .15s var(--ease); }
+.stars input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.stars label:has(input:checked), .stars label:has(~ label input:checked) { color: var(--star); }
+.stars:hover label { color: var(--star); }
+.stars label:hover ~ label { color: var(--line-strong); }
+.stars label:active .icon { scale: .86; }
+.stars label:has(:focus-visible) { outline: 2px solid var(--pen); outline-offset: 1px; border-radius: 6px; }
+.quote-text { font: 400 16px/1.6 var(--book); overflow-wrap: anywhere; white-space: pre-line; }
+.quote { display: grid; gap: 8px; }
+.quote-by { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.review-list > li { padding: 20px 0; border-top: 1px solid var(--line); }
+.spread { display: grid; gap: 7px; }
+.spread li { display: grid; grid-template-columns: 14px 1fr 30px; align-items: center; gap: 12px; font-variant-numeric: tabular-nums; }
+.spread i { height: 13px; border-radius: 2px 5px 3px 6px; background: var(--soft); overflow: hidden; }
+.spread i::before { content: ''; display: block; width: var(--share); height: 100%; border-radius: inherit; background: var(--mark); }
+.spread span { text-align: right; }
+@media (max-width: 960px) { .reviews { grid-template-columns: 1fr; } .reviews aside { order: -1; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after, ::backdrop { transition-duration: .01ms !important; }

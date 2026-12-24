@@ -1,8 +1,8 @@
 package com.readrate.book;
 
 import java.util.List;
-import java.util.Optional;
 
+import com.readrate.web.NotFoundException;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.stereotype.Repository;
@@ -46,8 +46,8 @@ public class BookRepository {
 		return new Results(books, total);
 	}
 
-	public Optional<Book> find(long id) {
-		return db.sql(Book.SELECT + "WHERE b.id = ?").param(id).query(Book.class).optional();
+	public Book get(long id) {
+		return db.sql(Book.SELECT + "WHERE b.id = ?").param(id).query(Book.class).optional().orElseThrow(NotFoundException::new);
 	}
 
 	public List<Genre> genres() {
