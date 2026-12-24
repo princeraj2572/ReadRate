@@ -114,6 +114,7 @@ class ReviewTest extends IntegrationTest {
 			pool.shutdown();
 			// This test is not rolled back, so it cleans up after itself.
 			ids.forEach(id -> reviews.delete(id, DUNE));
+			db.sql("DELETE l FROM reading_lists l JOIN readers r ON r.id = l.reader_id WHERE r.username LIKE 'crowd%'").update();
 			db.sql("DELETE FROM readers WHERE username LIKE 'crowd%'").update();
 		}
 	}

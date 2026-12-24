@@ -21,7 +21,7 @@ class SecurityConfig {
 	SecurityFilterChain security(HttpSecurity http) throws Exception {
 		return http
 				.authorizeHttpRequests(requests -> requests
-						.requestMatchers(HttpMethod.GET, "/", "/books", "/books/{id:\\d+}").permitAll()
+						.requestMatchers(HttpMethod.GET, "/", "/books", "/books/{id:\\d+}", "/lists/{id:\\d+}").permitAll()
 						.requestMatchers("/signup", "/login", "/error", "/css/**", "/js/**", "/fonts/**", "/icons.svg", "/favicon.svg").permitAll()
 						.anyRequest().authenticated())
 				.formLogin(form -> form.loginPage("/login").defaultSuccessUrl("/"))

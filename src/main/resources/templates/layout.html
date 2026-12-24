@@ -22,6 +22,7 @@
     <th:block th:if="${me}">
       <p>Yours</p>
       <a th:replace="~{:: navlink('/history', 'history', 'Reading history')}"></a>
+      <a th:replace="~{:: navlink('/lists', 'bookmarks', 'Reading lists')}"></a>
     </th:block>
   </nav>
   <section class="now" th:if="${me != null and !nowReading.isEmpty()}" aria-labelledby="now">

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Reading lists', ~{:: main})}">
+<main id="main">
+  <header class="heading">
+    <div>
+      <h1>Reading lists</h1>
+      <p class="muted">Lists are private until you share them.</p>
+    </div>
+    <form class="row" method="post" th:action="@{/lists}">
+      <label class="sr-only" for="new-list">Name of the new list</label>
+      <input id="new-list" name="name" class="round" maxlength="80" placeholder="Books for the train" required>
+      <button class="button primary">Create list</button>
+    </form>
+  </header>
+  <ul class="shelves">
+    <li th:each="s : ${shelves}" th:with="list=${s.key}">
+      <a class="shelf-link" th:href="@{/lists/{id}(id=${list.id})}">
+        <span class="spines" aria-hidden="true">
+          <span th:each="b, i : ${s.value}" th:if="${i.index < 12}" class="spine" th:classappend="${'cloth-' + b.genre}"
+                th:style="${'--w:' + b.spineWidth() + 'px;--h:' + b.spineHeight() + 'px'}"><span th:text="${b.title}"></span></span>
+        </span>
+        <span class="shelf-name"><b th:text="${list.name}"></b>
+          <span class="muted small" th:text="${list.size == 0 ? 'Empty' : list.size == 1 ? '1 book' : list.size + ' books'}"></span>
+          <span class="muted small tag" th:if="${list.isPublic}"><svg class="icon"><use href="/icons.svg#globe"/></svg>Shared</span></span>
+      </a>
+    </li>
+  </ul>
+</main>
+</html>

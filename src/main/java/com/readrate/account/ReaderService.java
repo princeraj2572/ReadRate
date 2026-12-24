@@ -19,14 +19,16 @@ public class ReaderService implements UserDetailsService {
 		this.passwords = passwords;
 	}
 
-	/** Throws DuplicateKeyException when the username is taken. */
+	/** Every reader starts with a "Want to read" list. Throws DuplicateKeyException when the username is taken. */
 	@Transactional
 	public long create(String username, String password) {
 		var key = new GeneratedKeyHolder();
 		db.sql("INSERT INTO readers (username, password_hash) VALUES (?, ?)")
 				.params(username, passwords.encode(password))
 				.update(key);
-		return key.getKey().longValue();
+		var id = key.getKey().longValue();
+		db.sql("INSERT INTO reading_lists (reader_id, name, is_default) VALUES (?, 'Want to read', TRUE)").param(id).update();
+		return id;
 	}
 
 	@Override

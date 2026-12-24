@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 import com.readrate.book.BookRepository;
+import com.readrate.list.ListService;
 import com.readrate.web.NotFoundException;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.jdbc.core.simple.JdbcClient;
@@ -33,10 +34,12 @@ public class ReadingService {
 
 	private final JdbcClient db;
 	private final BookRepository books;
+	private final ListService lists;
 
-	ReadingService(JdbcClient db, BookRepository books) {
+	ReadingService(JdbcClient db, BookRepository books, ListService lists) {
 		this.db = db;
 		this.books = books;
+		this.lists = lists;
 	}
 
 	/** Does nothing when the reader is already reading this book. */
@@ -46,6 +49,7 @@ public class ReadingService {
 		db.sql("INSERT INTO readings (reader_id, book_id, started_on) VALUES (?, ?, ?) ON DUPLICATE KEY UPDATE id = id")
 				.params(readerId, bookId, LocalDate.now())
 				.update();
+		lists.removeFromWantToRead(readerId, bookId);
 	}
 
 	/** Closes the open reading of this book, or records a finished one when there is none. */
@@ -60,6 +64,7 @@ public class ReadingService {
 		if (closed == 0) {
 			db.sql("INSERT INTO readings (reader_id, book_id, finished_on) VALUES (?, ?, ?)").params(readerId, bookId, finishedOn).update();
 		}
+		lists.removeFromWantToRead(readerId, bookId);
 	}
 
 	@Transactional

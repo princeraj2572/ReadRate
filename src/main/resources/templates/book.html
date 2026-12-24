@@ -17,6 +17,24 @@
         <form method="post" th:if="${last == null}" th:action="@{/books/{id}/finish(id=${book.id})}">
           <button class="button"><svg class="icon"><use href="/icons.svg#check"/></svg>I've finished it</button>
         </form>
+        <details class="menu">
+          <summary class="button"><svg class="icon"><use href="/icons.svg#bookmarks"/></svg><span th:text="${holding.isEmpty() ? 'Add to a list' : holding.size() == 1 ? 'On 1 list' : 'On ' + holding.size() + ' lists'}"></span></summary>
+          <div class="menu-body">
+            <ul class="check-list">
+              <li th:each="l : ${lists}" th:with="on=${holding.contains(l.id)}">
+                <form method="post" th:action="${on} ? @{/lists/{l}/books/{b}/delete(l=${l.id}, b=${book.id})} : @{/lists/{l}/books(l=${l.id})}">
+                  <input type="hidden" name="bookId" th:value="${book.id}">
+                  <button th:attr="aria-pressed=${on}"><svg class="icon" th:classappend="${on ? '' : 'blank'}"><use href="/icons.svg#check"/></svg><span th:text="${l.name}"></span></button>
+                </form>
+              </li>
+            </ul>
+            <form method="post" th:action="@{/lists}">
+              <input type="hidden" name="bookId" th:value="${book.id}">
+              <input name="name" maxlength="80" placeholder="New list" aria-label="Name of a new list" required>
+              <button class="button">Create list and add</button>
+            </form>
+          </div>
+        </details>
       </div>
     </div>
     <div class="book-main">

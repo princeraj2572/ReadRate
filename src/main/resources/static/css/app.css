@@ -263,6 +263,33 @@ summary::-webkit-details-marker { display: none; }
 .actions label { display: grid; gap: 4px; color: var(--ink-2); }
 @media (max-width: 720px) { .actions { max-width: 320px; } }
 
+/* Lists */
+.round { border-radius: 99px !important; padding-inline: 16px !important; }
+.heading form.row { flex-wrap: nowrap; }
+.shelves { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 34px 26px; }
+.shelf-link { display: block; text-decoration: none; }
+.shelf-link .spines { height: 230px; flex-wrap: nowrap; overflow: hidden; padding-top: 12px; }
+.shelf-link .spine { flex: none; transition: translate .3s var(--ease); }
+.shelf-link:hover .spines { border-color: var(--line-strong); }
+.shelf-name { display: flex; align-items: center; gap: 12px; padding: 10px 9px 0; }
+.shelf-link:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.tag { display: inline-flex; align-items: center; gap: 5px; }
+.tag .icon { width: 14px; height: 14px; }
+.link { border: 0; background: none; padding: 4px 0; color: var(--ink-3); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.link:hover { color: var(--ink); }
+.menu { position: relative; }
+.menu-body { position: absolute; right: 0; top: calc(100% + 8px); z-index: 5; display: grid; gap: 14px; width: min(320px, calc(100vw - 32px)); padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: 0 18px 40px -18px rgb(10 12 22 / .4); }
+.form label.check { display: flex; align-items: center; gap: 10px; font-weight: 400; }
+.check input { width: 18px; height: 18px; accent-color: var(--pen); }
+@media (max-width: 640px) { .heading .menu-body { left: 0; right: auto; } }
+.check-list { display: grid; gap: 2px; }
+.check-list button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 36px; padding: 0 10px; border: 0; border-radius: 9px; background: none; text-align: left; }
+.check-list button:hover { background: var(--soft); }
+.check-list .icon { color: var(--pen); }
+.check-list .blank { opacity: 0; }
+.actions .menu-body { left: 0; right: auto; }
+.actions .menu .button { width: 100%; }
+
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after, ::backdrop { transition-duration: .01ms !important; }
   .toast { animation-timing-function: step-end; }

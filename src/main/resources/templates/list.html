@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page(${list.name}, ~{:: main})}">
+<main id="main">
+  <header class="heading">
+    <div>
+      <h1 th:text="${list.name}"></h1>
+      <p class="muted"><span th:text="${list.size == 1 ? '1 book' : list.size + ' books'}"></span><span th:unless="${mine}" th:text="${', a list by ' + list.username}"></span><th:block
+        th:if="${mine}" th:text="${list.isPublic ? '. Anyone with the link can see this list.' : '. Only you can see this list.'}"></th:block></p>
+    </div>
+    <details class="menu" th:if="${mine}">
+      <summary class="button"><svg class="icon"><use href="/icons.svg#pencil"/></svg>Edit list</summary>
+      <div class="menu-body">
+        <form class="form" method="post" th:action="@{/lists/{id}(id=${list.id})}">
+          <label th:unless="${list.isDefault}">Name <input name="name" th:value="${list.name}" maxlength="80" required></label>
+          <label class="check"><input type="checkbox" name="isPublic" value="true" th:checked="${list.isPublic}"> Anyone with the link can see it</label>
+          <button class="button primary">Save list</button>
+        </form>
+        <form method="post" th:unless="${list.isDefault}" th:action="@{/lists/{id}/delete(id=${list.id})}" data-action="Delete list"
+              th:data-confirm="${'Delete “' + list.name + '”? The books stay in ReadRate, but the list is gone for good.'}">
+          <button class="button danger">Delete list</button>
+        </form>
+      </div>
+    </details>
+  </header>
+  <ul class="grid" th:unless="${books.isEmpty()}">
+    <li th:each="book : ${books}">
+      <a th:replace="~{fragments :: card(${book})}"></a>
+      <form method="post" th:if="${mine}" th:action="@{/lists/{id}/books/{book}/delete(id=${list.id}, book=${book.id})}">
+        <input type="hidden" name="stay" value="true">
+        <button class="link small">Remove<span class="sr-only" th:text="${' ' + book.title}"></span></button>
+      </form>
+    </li>
+  </ul>
+  <div class="empty" th:if="${books.isEmpty()}">
+    <h2>Nothing on this list yet</h2>
+    <p class="muted" th:if="${mine}">Open any book and choose “Add to a list”.</p>
+    <a class="button primary" th:href="@{/books}">Browse books</a>
+  </div>
+</main>
+</html>
