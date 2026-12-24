@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Something went wrong | ReadRate</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+  <script th:src="@{/js/theme.js}"></script>
+</head>
+<body class="alone">
+<main th:switch="${status}">
+  <a class="logo" href="/"><img src="/favicon.svg" alt="" width="28" height="28">ReadRate</a>
+  <th:block th:case="404">
+    <h1>That page isn't here</h1>
+    <p>It may have been removed, or it belongs to someone else. Check the address, or start from the books.</p>
+  </th:block>
+  <th:block th:case="403">
+    <h1>This page is out of date</h1>
+    <p>You may have been signed out while it was open. Go back, reload the page and try again.</p>
+  </th:block>
+  <th:block th:case="400">
+    <h1>That request doesn't look right</h1>
+    <p>Something in the address or the form wasn't valid. Go back and try again.</p>
+  </th:block>
+  <th:block th:case="*">
+    <h1>ReadRate hit a problem</h1>
+    <p>Nothing you saved earlier is lost. Wait a moment and try again.</p>
+  </th:block>
+  <a class="button primary" href="/">Go to the home page</a>
+</main>
+</body>
+</html>

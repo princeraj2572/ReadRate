@@ -1,0 +1,15 @@
+# For local development. Spring Boot starts this by itself and picks a free port.
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: readrate
+      MYSQL_USER: readrate
+      MYSQL_PASSWORD: readrate
+      MYSQL_RANDOM_ROOT_PASSWORD: 'yes'
+    ports:
+      - '127.0.0.1::3306'
+    volumes:
+      - mysql:/var/lib/mysql
+volumes:
+  mysql:

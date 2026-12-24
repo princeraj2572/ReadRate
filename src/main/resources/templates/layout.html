@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:fragment="page(title, main)">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${title == 'ReadRate' ? title : title + ' | ReadRate'}">ReadRate</title>
+  <link rel="icon" th:href="@{/favicon.svg}" type="image/svg+xml">
+  <link rel="preload" th:href="@{/fonts/atkinson.woff2}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+  <script th:src="@{/js/theme.js}"></script>
+  <script th:src="@{/js/app.js}" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<aside id="menu" class="sidebar" popover>
+  <a class="logo" th:href="@{/}"><img th:src="@{/favicon.svg}" alt="" width="28" height="28">ReadRate</a>
+  <nav aria-label="Main">
+    <p>Discover</p>
+    <a th:replace="~{:: navlink('/', 'house', 'Home')}"></a>
+  </nav>
+</aside>
+
+<div class="frame">
+  <header class="topbar">
+    <button class="icon-button menu-button" type="button" popovertarget="menu" aria-label="Open menu"><svg class="icon"><use href="/icons.svg#menu"/></svg></button>
+    <span class="grow"></span>
+    <button class="icon-button" type="button" data-theme-toggle aria-label="Switch between light and dark">
+      <svg class="icon only-light"><use href="/icons.svg#moon"/></svg><svg class="icon only-dark"><use href="/icons.svg#sun"/></svg>
+    </button>
+  </header>
+  <main id="main" th:replace="${main}"></main>
+</div>
+
+<p class="toast" role="status" th:if="${toast}" th:text="${toast}"></p>
+
+<dialog id="confirm" class="dialog" aria-label="Please confirm">
+  <form method="dialog">
+    <p></p>
+    <div class="row end">
+      <button class="button" value="no">Cancel</button>
+      <button class="button danger" value="yes">Delete</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>
+
+<a th:fragment="navlink(to, icon, label)" th:href="@{${to}}"
+   th:attr="aria-current=${to == '/' ? (path == '/' ? 'page' : null) : (#strings.startsWith(path, to) ? 'page' : null)}">
+  <svg class="icon"><use th:href="${'/icons.svg#' + icon}"/></svg><span th:text="${label}"></span>
+</a>
