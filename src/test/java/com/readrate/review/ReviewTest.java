@@ -8,6 +8,7 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.flash;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -64,6 +65,13 @@ class ReviewTest extends IntegrationTest {
 
 		mvc.perform(post("/books/{id}/review/delete", DUNE).with(user(ana)).with(csrf())).andExpect(redirectedUrl("/books/25"));
 		assertThat(books.get(DUNE).ratingCount()).isEqualTo(1);
+	}
+
+	@Test
+	void onlyTheReaderWhoJustRatedSeesTheStroke() throws Exception {
+		rate(reader("ana"), "5", "").andExpect(flash().attribute("rated", true));
+		mvc.perform(get("/books/{id}", DUNE).flashAttr("rated", true)).andExpect(content().string(containsString("just-rated")));
+		mvc.perform(get("/books/{id}", DUNE)).andExpect(status().isOk()).andExpect(content().string(not(containsString("just-rated"))));
 	}
 
 	@Test

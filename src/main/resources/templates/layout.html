@@ -8,7 +8,8 @@
   <link rel="preload" th:href="@{/fonts/atkinson.woff2}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" th:href="@{/css/app.css}">
   <script th:src="@{/js/theme.js}"></script>
-  <script th:src="@{/js/app.js}" defer></script>
+  <!--/* blocking: the page first paints when app.js has run, so books and covers never jump. */-->
+  <script th:src="@{/js/app.js}" defer blocking="render"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

@@ -40,7 +40,7 @@
     <div class="book-main">
       <h1 class="book-heading" th:text="${book.title}"></h1>
       <p class="byline"><a th:href="@{/books(q=${book.author})}" th:text="${book.author}"></a></p>
-      <p><span th:replace="~{fragments :: rating(${book})}"></span></p>
+      <p th:classappend="${rated} ? 'just-rated'"><span th:replace="~{fragments :: rating(${book})}"></span></p>
       <p class="blurb" th:if="${book.description}" th:text="${book.description}"></p>
       <ul class="facts">
         <li th:if="${book.publishedYear}">First published in <b th:text="${book.publishedYear}"></b></li>

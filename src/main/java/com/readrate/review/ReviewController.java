@@ -33,6 +33,7 @@ class ReviewController {
 		}
 		reviews.save(me.id(), id, rating, text.isEmpty() ? null : text);
 		redirect.addFlashAttribute("toast", text.isEmpty() ? "Rating saved" : "Review saved");
+		redirect.addFlashAttribute("rated", true);
 		return "redirect:/books/" + id;
 	}
 

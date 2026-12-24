@@ -4,7 +4,9 @@
 <!--/* Always next to the title in text, so screen readers can skip it. The image covers the cloth once it loads. */-->
 <span th:fragment="cover(book, size)" class="cover" th:classappend="${'cloth-' + book.genre + (size == 'L' ? ' large' : '')}" aria-hidden="true">
   <b th:text="${book.title}"></b><i th:text="${book.author}"></i>
-  <img th:if="${book.coverId}" th:src="${'https://covers.openlibrary.org/b/id/' + book.coverId + '-' + size + '.jpg?default=false'}" alt="" loading="lazy">
+  <!--/* The large cover sits on the medium one, which a list has usually loaded already. */-->
+  <img th:if="${book.coverId}" th:src="${'https://covers.openlibrary.org/b/id/' + book.coverId + '-M.jpg?default=false'}" alt="" th:attr="loading=${size == 'L' ? 'eager' : 'lazy'}">
+  <img th:if="${book.coverId != null and size == 'L'}" th:src="${'https://covers.openlibrary.org/b/id/' + book.coverId + '-L.jpg?default=false'}" alt="">
 </span>
 
 <span th:fragment="rating(book)" class="rating">
@@ -32,7 +34,7 @@
 </figure>
 
 <!--/* shelf is a ReadingYear */-->
-<ol th:fragment="shelf(shelf)" class="shelf">
+<ol th:fragment="shelf(shelf)" class="shelf" th:attr="data-shelf=${me.username + ' ' + shelf.year}">
   <li th:each="m : ${shelf.months()}">
     <div class="spines">
       <a th:each="r : ${m.value}" class="spine" th:classappend="${'cloth-' + r.genre}" th:href="@{/books/{id}(id=${r.bookId})}"

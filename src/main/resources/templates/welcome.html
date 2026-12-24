@@ -10,7 +10,7 @@
     </div>
   </section>
   <section aria-label="The best rated books">
-    <div class="spines front">
+    <div class="spines front" data-shelf="best rated">
       <a th:each="b : ${top}" class="spine" th:classappend="${'cloth-' + b.genre}" th:href="@{/books/{id}(id=${b.id})}"
          th:style="${'--w:' + b.spineWidth() + 'px;--h:' + b.spineHeight() + 'px'}" th:title="${b.title + ' by ' + b.author}"><span th:text="${b.title}"></span></a>
     </div>
