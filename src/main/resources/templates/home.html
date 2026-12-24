@@ -1,6 +1,46 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('ReadRate', ~{:: main})}">
 <main id="main">
-  <h1>Rate what you read. Find what to read next.</h1>
+  <header class="heading">
+    <div>
+      <h1 th:text="${'Your ' + shelf.year + ' in books'}"></h1>
+      <p class="muted" th:text="${shelf.readings.isEmpty() ? 'The first book you finish this year starts your shelf.' : (shelf.readings.size() == 1 ? '1 book' : shelf.readings.size() + ' books') + ' finished' + (shelf.pages() > 0 ? ', ' + #numbers.formatInteger(shelf.pages(), 1, 'COMMA') + ' pages' : '')}"></p>
+    </div>
+    <a class="button" th:href="@{/history}"><svg class="icon"><use href="/icons.svg#history"/></svg>Reading history</a>
+  </header>
+  <th:block th:unless="${shelf.readings.isEmpty()}"><div th:replace="~{fragments :: shelf(${shelf})}"></div></th:block>
+
+  <section class="block">
+    <h2>Reading now</h2>
+    <ul class="rows" th:unless="${open.isEmpty()}">
+      <li th:each="r : ${open}" class="entry">
+        <a class="thumb" th:href="@{/books/{id}(id=${r.bookId})}" tabindex="-1"><span th:replace="~{fragments :: cover(${r}, 'M')}"></span></a>
+        <div class="entry-text">
+          <a class="book-title" th:href="@{/books/{id}(id=${r.bookId})}" th:text="${r.title}"></a>
+          <span class="muted small" th:text="${r.author}"></span>
+        </div>
+        <span class="muted small" th:if="${r.startedOn}" th:text="${'Since ' + #temporals.format(r.startedOn, 'd MMM')}"></span>
+        <form method="post" th:action="@{/books/{id}/finish(id=${r.bookId})}">
+          <button class="button small"><svg class="icon"><use href="/icons.svg#check"/></svg>I've finished it<span class="sr-only" th:text="${': ' + r.title}"></span></button>
+        </form>
+      </li>
+    </ul>
+    <p class="muted" th:if="${open.isEmpty()}">Nothing open right now. <a th:href="@{/books}">Find a book</a> and choose “Start reading”.</p>
+  </section>
+
+  <section class="block" th:unless="${picks.isEmpty()}">
+    <div class="heading"><h2>Picked for you</h2><a th:href="@{/for-you}">See all picks</a></div>
+    <ul class="grid six">
+      <li th:each="pick : ${picks}">
+        <a th:replace="~{fragments :: card(${pick.book})}"></a>
+        <p class="reason small" th:text="${pick.reason}"></p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="block" th:unless="${latest.isEmpty()}">
+    <h2>Latest reviews</h2>
+    <ul class="quotes"><li th:each="r : ${latest}"><div th:replace="~{fragments :: quote(${r})}"></div></li></ul>
+  </section>
 </main>
 </html>

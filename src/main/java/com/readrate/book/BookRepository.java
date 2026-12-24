@@ -59,6 +59,11 @@ public class BookRepository {
 				""").param("genre", genre).param("size", size).query(Book.class).list();
 	}
 
+	/** Like ranked, but filled up with unrated books. */
+	public List<Book> best(int size) {
+		return db.sql(Book.SELECT + "ORDER BY b.rating_count > 0 DESC, b.score DESC, b.id LIMIT ?").param(size).query(Book.class).list();
+	}
+
 	public List<Genre> genres() {
 		return db.sql("SELECT slug, name FROM genres ORDER BY id").query(Genre.class).list();
 	}

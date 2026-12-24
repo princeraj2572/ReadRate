@@ -66,6 +66,11 @@ public class ReviewService {
 				.list();
 	}
 
+	/** The newest reviews on the whole site that have a text. */
+	public List<Review> latest(int size) {
+		return db.sql(SELECT + "WHERE r.body IS NOT NULL ORDER BY r.updated_at DESC, r.id DESC LIMIT ?").param(size).query(Review.class).list();
+	}
+
 	/** How many readers gave 1, 2, 3, 4 and 5 stars, in that order. */
 	public int[] spread(long bookId) {
 		var counts = new int[5];

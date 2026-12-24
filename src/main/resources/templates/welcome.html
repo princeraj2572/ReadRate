@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('ReadRate', ~{:: main})}">
+<main id="main">
+  <section class="hero">
+    <h1>Rate what you read. Find what to read next.</h1>
+    <p class="muted">Keep a shelf of every book you finish. ReadRate learns your taste from your ratings and shows you where to go from there.</p>
+    <div class="row">
+      <a class="button primary" th:href="@{/signup}">Create an account</a>
+      <a class="button" th:href="@{/books}">Browse books</a>
+    </div>
+  </section>
+  <section aria-label="The best rated books">
+    <div class="spines front">
+      <a th:each="b : ${top}" class="spine" th:classappend="${'cloth-' + b.genre}" th:href="@{/books/{id}(id=${b.id})}"
+         th:style="${'--w:' + b.spineWidth() + 'px;--h:' + b.spineHeight() + 'px'}" th:title="${b.title + ' by ' + b.author}"><span th:text="${b.title}"></span></a>
+    </div>
+    <p class="muted small key">The books readers here rate best. Thicker spines are longer books, taller ones are rated higher. <a th:href="@{/rankings}">See the rankings</a></p>
+  </section>
+  <section class="block">
+    <h2>Pick a shelf</h2>
+    <nav class="chips" aria-label="Genres">
+      <a th:each="g : ${genres}" th:href="@{/rankings(genre=${g.slug})}" th:classappend="${'cloth-' + g.slug}"><i class="swatch"></i><span th:text="${g.name}"></span></a>
+    </nav>
+  </section>
+  <section class="block" th:unless="${latest.isEmpty()}">
+    <h2>Latest reviews</h2>
+    <ul class="quotes"><li th:each="r : ${latest}"><div th:replace="~{fragments :: quote(${r})}"></div></li></ul>
+  </section>
+</main>
+</html>
