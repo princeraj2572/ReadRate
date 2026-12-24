@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Sign in', ~{:: main})}">
+<main id="main" class="narrow">
+  <h1>Sign in</h1>
+  <p class="muted">Pick up your reading where you left it.</p>
+  <form class="panel form" method="post" th:action="@{/login}">
+    <p class="error" role="alert" th:if="${param.error}">That username and password don't match.</p>
+    <label>Username <input name="username" autocomplete="username" autocapitalize="none" required autofocus></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="button primary">Sign in</button>
+  </form>
+  <p class="muted">New here? <a th:href="@{/signup}">Create an account</a></p>
+</main>
+</html>

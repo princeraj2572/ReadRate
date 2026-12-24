@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page('Create an account', ~{:: main})}">
+<main id="main" class="narrow">
+  <h1>Create an account</h1>
+  <p class="muted">Rate books, keep your reading history and get picks that fit your taste.</p>
+  <form class="panel form" method="post" th:action="@{/signup}" th:object="${form}">
+    <label>Username
+      <input name="username" th:value="*{username}" autocomplete="username" autocapitalize="none" minlength="3" maxlength="20" required autofocus>
+      <small>Other readers see this next to your reviews.</small>
+      <span class="error" th:each="e : ${#fields.errors('username')}" th:text="${e}"></span>
+    </label>
+    <label>Password
+      <input name="password" type="password" autocomplete="new-password" minlength="8" required>
+      <small>At least 8 characters. There is no reset by email, so keep it somewhere safe.</small>
+      <span class="error" th:each="e : ${#fields.errors('password')}" th:text="${e}"></span>
+    </label>
+    <button class="button primary">Create account</button>
+  </form>
+  <p class="muted">Already have an account? <a th:href="@{/login}">Sign in</a></p>
+</main>
+</html>

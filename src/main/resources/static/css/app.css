@@ -115,6 +115,22 @@ main { max-width: 1180px; margin-top: 26px; }
 .alone main .logo { padding: 0; margin-bottom: 28px; }
 .alone main p { margin: 10px 0 22px; color: var(--ink-2); }
 
+/* Forms */
+.narrow { width: min(100%, 460px); }
+.narrow > .panel { margin: 22px 0 18px; }
+.form { display: grid; gap: 18px; }
+.form label { display: grid; gap: 6px; font-weight: 600; }
+.form label > * { font-weight: 400; }
+.form small, .optional { font-size: 13px; color: var(--ink-3); font-weight: 400; }
+input:not([type=radio], [type=checkbox], [type=hidden]), select, textarea { width: 100%; min-height: 40px; padding: 8px 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); }
+textarea { resize: vertical; line-height: 1.5; }
+.error { font-size: 14px; color: var(--red); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+.me { margin-top: auto; padding-top: 20px; display: flex; align-items: center; gap: 10px; }
+.me b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.initial { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 99px; background: var(--soft); font-weight: 700; text-transform: uppercase; }
+@media (max-width: 560px) { .wide-only { display: none; } }
+
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after, ::backdrop { transition-duration: .01ms !important; }
   .toast { animation-timing-function: step-end; }

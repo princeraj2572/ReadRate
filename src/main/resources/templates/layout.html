@@ -19,6 +19,11 @@
     <p>Discover</p>
     <a th:replace="~{:: navlink('/', 'house', 'Home')}"></a>
   </nav>
+  <div class="me" th:if="${me}">
+    <span class="initial" aria-hidden="true" th:text="${#strings.substring(me.username, 0, 1)}"></span>
+    <b th:text="${me.username}"></b>
+    <form method="post" th:action="@{/logout}"><button class="icon-button" aria-label="Sign out" title="Sign out"><svg class="icon"><use href="/icons.svg#signout"/></svg></button></form>
+  </div>
 </aside>
 
 <div class="frame">
@@ -28,6 +33,10 @@
     <button class="icon-button" type="button" data-theme-toggle aria-label="Switch between light and dark">
       <svg class="icon only-light"><use href="/icons.svg#moon"/></svg><svg class="icon only-dark"><use href="/icons.svg#sun"/></svg>
     </button>
+    <th:block th:unless="${me}">
+      <a class="button" th:href="@{/login}">Sign in</a>
+      <a class="button primary wide-only" th:href="@{/signup}">Create an account</a>
+    </th:block>
   </header>
   <main id="main" th:replace="${main}"></main>
 </div>
